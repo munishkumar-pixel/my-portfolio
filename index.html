@@ -22,7 +22,8 @@
   html{scroll-behavior:smooth;}
   body{
     margin:0;
-    background:var(--paper);
+    background: linear-gradient(160deg, #F3F0C9 0%, #E7EFD6 45%, #E1EDD9 100%);
+    background-attachment: fixed;
     color:var(--ink);
     font-family:'IBM Plex Sans', sans-serif;
     -webkit-font-smoothing:antialiased;
@@ -52,6 +53,32 @@
     padding:96px 0 56px;
     position:relative;
   }
+
+  .topnav{
+    position:sticky;
+    top:0;
+    z-index:5;
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+    padding:14px 0;
+    margin:0;
+  }
+  .topnav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-decoration:none;
+    color:var(--pine-dark);
+    padding:0;
+    background:none;
+    border:none;
+    white-space:nowrap;
+  }
+  .topnav a:hover{
+    color:var(--pine);
+    text-decoration:underline;
+  }
+  @media (max-width:700px){ .topnav{ overflow-x:auto; -webkit-overflow-scrolling:touch; } }
   .tag{
     display:inline-block;
     font-family:'IBM Plex Mono', monospace;
@@ -138,7 +165,7 @@
   }
   nav.tabs a:hover{ background:#EFEBDC; }
 
-  section{ padding:52px 0; border-top:1px solid var(--paper-line); }
+  section{ padding:52px 0; border-top:1px solid var(--paper-line); scroll-margin-top:70px; }
   .eyebrow{
     font-family:'IBM Plex Mono', monospace;
     font-size:12px; letter-spacing:.14em; text-transform:uppercase;
@@ -171,6 +198,7 @@
     border-radius:var(--radius);
     position:relative;
     overflow:hidden;
+    scroll-margin-top:70px;
   }
   .card.tagged{ padding-top:26px; }
   .corner-tag{
@@ -266,8 +294,15 @@
 
 <div class="wrap">
 
+  <nav class="topnav">
+    <a href="javascript:void(0)" onclick="document.getElementById('project-healthify').scrollIntoView({behavior:'smooth'})">Projects</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('internships').scrollIntoView({behavior:'smooth'})">Experience &amp; Education</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('certifications').scrollIntoView({behavior:'smooth'})">Certifications</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a>
+  </nav>
+
   <header class="hero" id="top">
-    <p class="location-line"><span class="dot"></span>Making An Opportunity · Chennai, India</p>
+    <p class="location-line"><span class="dot"></span>Ready For New Challenges · Chennai, India</p>
     <h1>M.B. Munish<br><span>Kumar</span></h1>
     <p class="lede">Aspiring Machine Learning Engineer, B.Tech AI &amp; ML @Rmd Engineering College</p>
   </header>
@@ -296,7 +331,7 @@
       <span>AI Health Assistant</span>
       <span>NLP/Generative</span>
     </div>
-    <div class="card">
+    <div class="card" id="project-healthify">
       <div class="top">
         <h3>Rural Areas(Healthcare)</h3>
       </div>
